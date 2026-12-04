@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from app.backend import Engine
+from app.backend import Engine, archive_tool
 
 
 @unittest.skipUnless(sys.platform == "linux" and shutil.which("xorriso") and (shutil.which("7zz") or shutil.which("7z")),
@@ -31,6 +31,11 @@ class IsoToolTests(unittest.TestCase):
                            check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             engine = Engine(root / "data", isos)
             source = engine.inspect_source("fixture.iso")
+            if not source["usb_modes"]:
+                listing = subprocess.run([archive_tool(), "l", "-slt", "-ba", "--", str(iso)],
+                                         capture_output=True, text=True, errors="replace")
+                self.fail(f"ISO inspection: {source!r}\n7-Zip returncode={listing.returncode}\n"
+                          f"STDOUT:\n{listing.stdout}\nSTDERR:\n{listing.stderr}")
             self.assertEqual(source["sha256"], hashlib.sha256(iso.read_bytes()).hexdigest())
             self.assertIn("windows-uefi", source["usb_modes"])
             self.assertIn("data", source["usb_modes"])
