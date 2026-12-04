@@ -471,7 +471,7 @@ class Engine:
                 if self._active:
                     raise ValueError("Es läuft bereits ein Auftrag.")
             mode = request.get("mode")
-            if mode not in {"optical", "windows-uefi", "data"}:
+            if not isinstance(mode, str) or mode not in {"optical", "windows-uefi", "data"}:
                 raise ValueError("Unbekannter Schreibmodus.")
             source = self.inspect_source(request.get("source"))
             expected = str(request.get("expected_sha256") or "").strip().lower()
@@ -555,6 +555,8 @@ class Engine:
         size = public["source"]["size"] if public["mode"] == "optical" else public["source"]["extracted_size"] + 128 * 1024**2
         if target["size"] < size:
             raise ValueError("Zielmedium ist zu klein.")
+        if public["mode"] == "optical" and public["speed"] != "auto" and public["speed"] not in target["speeds"]:
+            raise ValueError("Der neue Rohling bietet die bestätigte Brenngeschwindigkeit nicht an.")
         return path, target
 
     def _snapshot(self, job, plan, folder):
