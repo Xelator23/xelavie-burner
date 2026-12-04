@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>xelavie-burner</Name>
+  <Repository>ghcr.io/xelator23/xelavie-burner:nightly</Repository>
+  <Registry>https://github.com/Xelator23/xelavie-burner/pkgs/container/xelavie-burner</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Xelator23/xelavie-burner/issues</Support>
+  <Project>https://github.com/Xelator23/xelavie-burner</Project>
+  <Overview>ISO-Dateien über eine deutsche Weboberfläche auf leere DVD-/Blu-ray-Rohlinge schreiben, anschließend überprüfen und optional auswerfen. Automatische Brenngeschwindigkeit, mehrere Kopien nacheinander, SHA-256-Prüfung, Auftragsverlauf und zehn Xelavie-Themes. USB kann nach gesonderter Einrichtung in der Dokumentation als Windows-UEFI-Installationsstick (FAT32 mit WIM-Aufteilung) oder Datenträger (exFAT) verwendet werden. USB-Schreiben löscht den gewählten Stick vollständig und benötigt eine ausdrückliche Bestätigung seiner Seriennummer. Dieses Template aktiviert zunächst nur das optische Laufwerk. ISO-Ordner schreibgeschützt einbinden. Nightly ist ein ausdrücklich veröffentlichter Entwicklungsstand; keine automatische nächtliche Veröffentlichung. Versionsnummer, Datum und Änderungen stehen in jedem GitHub-Pre-release. Einen laufenden Schreibauftrag vor Docker-Update oder Neustart abschließen.</Overview>
+  <Category>Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Xelator23/xelavie-burner/main/unraid/my-xelavie-burner.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Xelator23/xelavie-burner/main/app/static/xelavie.png</Icon>
+  <ExtraParams>--stop-timeout=3600</ExtraParams>
+  <PostArgs/>
+  <Config Name="Weboberfläche" Target="8080" Default="8788" Mode="tcp" Description="Port der Weboberfläche auf dem Unraid-Server" Type="Port" Display="always" Required="true" Mask="false">8788</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/xelavie-burner" Mode="rw" Description="Dauerhafte Aufträge und Protokolle sowie temporärer Platz für USB-Vorbereitung; ausreichend freien Platz für die entpackte ISO einplanen" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/xelavie-burner</Config>
+  <Config Name="ISO-Ordner" Target="/isos" Default="/mnt/user/isos" Mode="ro" Description="Vorhandene ISO-Dateien; ausschließlich lesend eingebunden" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/isos</Config>
+  <Config Name="DVD-/Blu-ray-Laufwerk" Target="/dev/sr0" Default="/dev/sr0" Mode="" Description="Optisches Brennlaufwerk; bei abweichendem Gerätenamen diese Zuordnung und OPTICAL_DEVICES gemeinsam anpassen" Type="Device" Display="always" Required="true" Mask="false">/dev/sr0</Config>
+  <Config Name="Erlaubte optische Geräte" Target="OPTICAL_DEVICES" Default="/dev/sr0" Mode="" Description="Kommagetrennte Gerätenamen innerhalb des Containers; nur explizit durchgereichte Brenner werden angeboten" Type="Variable" Display="advanced" Required="true" Mask="false">/dev/sr0</Config>
+  <Config Name="USB-Geräte" Target="USB_DEVICES" Default="" Mode="" Description="Optional; zunächst leer lassen. Sichere USB-Einrichtung mit Seriennummern, Partition und Host-Prüfdateien siehe README" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="USB-Seriennummern" Target="USB_SERIALS" Default="" Mode="" Description="Kommagetrennte Seriennummern der ausdrücklich erlaubten USB-Sticks; nur zusammen mit USB_DEVICES setzen" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Unraid-Datenträgerprüfung" Target="HOST_DISKS_INI" Default="/host/emhttp/disks.ini" Mode="" Description="Nur für USB: /var/local/emhttp als ganzen Ordner schreibgeschützt nach /host/emhttp einbinden. Diese Datei wird benötigt, um Unraid-Bootstick, Array- und Pool-Datenträger auch im gestoppten Zustand auszuschließen. Ohne lesbare Datei bleibt USB gesperrt. Einrichtung siehe README." Type="Variable" Display="advanced" Required="false" Mask="false">/host/emhttp/disks.ini</Config>
+  <Config Name="Anmeldebenutzer" Target="AUTH_USER" Default="" Mode="" Description="Optionaler HTTP-Basic-Auth-Benutzer; zusammen mit Passwort setzen. Für Zugriff über unsichere Netze HTTPS-Reverse-Proxy verwenden" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Anmeldepasswort" Target="AUTH_PASSWORD" Default="" Mode="" Description="Passwort für den optionalen Anmeldebenutzer" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Zeitzone" Target="TZ" Default="Europe/Berlin" Mode="" Description="Zeitzone der Anwendung" Type="Variable" Display="advanced" Required="true" Mask="false">Europe/Berlin</Config>
+</Container>

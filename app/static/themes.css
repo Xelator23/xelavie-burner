@@ -1,0 +1,10 @@
+html[data-theme-pattern=true][data-theme=signal] .shell{background-image:linear-gradient(#6be3dc08 1px,transparent 1px),linear-gradient(90deg,#6be3dc08 1px,transparent 1px);background-size:28px 28px}
+html[data-theme-pattern=true][data-theme=cinema] .shell{background-image:repeating-linear-gradient(90deg,transparent 0 24px,#e9c18018 24px 38px,transparent 38px 54px);background-size:auto 8px;background-repeat:repeat-x}
+html[data-theme^=glass-] .shell{background-image:var(--glass-background);background-attachment:fixed}
+html[data-theme^=glass-] :is(.sidebar,.panel){background:var(--glass-sheen),rgb(var(--glass-rgb) / var(--glass-strength));border-top-color:var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-edge),0 12px 32px var(--glass-shadow);backdrop-filter:var(--glass-filter)}
+html[data-theme^=glass-] option,html[data-theme^=glass-] optgroup,html[data-theme^=glass-] dialog{color:var(--text);background:var(--glass-overlay)}
+html[data-theme=glass-light] .brand span{color:var(--text);text-shadow:0 1px 0 rgba(255,255,255,.85)}
+html[data-theme=glass-ember] :is(.eyebrow,.file-symbol){color:#a1d9ec}
+html[data-theme=glass-ember] .nav-button.selected{background:linear-gradient(120deg,#693441,#3e2735);border-color:#d07a8d;color:#ffe4e7}
+html[data-theme=glass-ember] button.primary{background:linear-gradient(120deg,#a83450,#79253c);border-color:#ed9aac;color:#fff4f6;box-shadow:inset 0 1px 0 var(--glass-edge),0 4px 16px #a834502b}
+html[data-theme=glass-dark] button.primary{background:linear-gradient(120deg,rgba(230,222,208,.18),rgba(230,222,208,.04)),var(--input);border-color:#aaa59c;color:var(--text)}

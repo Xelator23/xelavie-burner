@@ -1,0 +1,44 @@
+name: Nightly-Image veröffentlichen
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Bereits veröffentlichter Nightly-Tag, z. B. v0.1.0-nightly.20261204.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-container
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TEST_IMAGE: xelavie-burner-release:${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+          persist-credentials: false
+      - name: Öffentlichen Nightly-Release und Version prüfen
+        run: python3 scripts/publish.py validate
+      - name: Release testen und Docker-Image bauen
+        run: bash scripts/ci.sh
+      - name: Geprüfte Version und Nightly veröffentlichen
+        run: python3 scripts/publish.py publish
+      - name: Registry-Anmeldung entfernen
+        if: always()
+        run: docker logout ghcr.io

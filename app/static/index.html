@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de" data-theme="glass-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Xelavie Burner</title>
+  <link rel="icon" href="/static/xelavie.png" type="image/png">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/themes.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Xelavie Burner Startseite"><img src="/static/xelavie.png" alt="Xelavie" width="120" height="120"><span>BURNER</span></a>
+      <div><p class="eyebrow nav-heading">Dein Brenn-Studio</p><nav aria-label="Bereiche"><button type="button" class="nav-button selected" data-view="write" aria-current="page"><span aria-hidden="true">◉</span> ISO schreiben</button><button type="button" class="nav-button" data-view="history"><span aria-hidden="true">↶</span> Verlauf</button></nav></div>
+      <section class="appearance" aria-label="Darstellung">
+        <label for="theme">Darstellung</label>
+        <select id="theme"><optgroup label="Standard"><option value="classic">Graphit</option><option value="black">Black</option><option value="cinema">Cinema</option><option value="signal">Signal</option></optgroup><optgroup label="OLED"><option value="oled-ruby">OLED Ruby</option><option value="oled-ice">OLED Ice</option><option value="oled-emerald">OLED Emerald</option></optgroup><optgroup label="Glas"><option value="glass-light">Glas Hell</option><option value="glass-dark" selected>Glas Dunkel</option><option value="glass-ember">Ember Glas</option></optgroup></select>
+        <p id="theme-description" class="small muted">Graphitglas · Silber</p>
+        <label class="check small" id="pattern-option" hidden><input type="checkbox" id="pattern">Dezentes Hintergrundmuster</label>
+        <label class="check small" id="dim-option" hidden><input type="checkbox" id="dim">OLED-Text abdunkeln</label>
+        <div id="glass-options"><div class="between"><label for="glass-strength">Glas-Deckkraft</label><output id="glass-value" for="glass-strength">60 %</output></div><input id="glass-strength" type="range" min="0" max="100" value="60"><div class="between small muted"><span>Transparent</span><span>Deckend</span></div></div>
+      </section>
+      <footer class="side-footer"><span class="connection" id="connection">Verbindung wird hergestellt</span><span id="version">Version wird geladen</span><span id="build-date"></span></footer>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="banner"><img src="/banner.png" alt="Xelavie Burner – DVD, Blu-ray und USB" fetchpriority="high"></div>
+      <header class="top"><div><p class="eyebrow">DVD / Blu-ray / USB</p><h1 id="page-title">ISO schreiben</h1><p class="muted">Abbild prüfen. Ziel wählen. Medium erstellen.</p></div><button type="button" id="refresh" class="quiet">↻ Aktualisieren</button></header>
+      <div id="notice" class="notice" role="alert" hidden></div>
+      <noscript><p class="notice">Bitte JavaScript aktivieren, um Laufwerke und Aufträge anzuzeigen.</p></noscript>
+      <section id="write-view" aria-labelledby="page-title">
+        <form id="write-form">
+          <fieldset id="job-fields" disabled>
+            <legend class="sr-only">Medium vorbereiten</legend>
+            <section class="panel target-bar"><div><h2>Wohin soll das Abbild?</h2><p class="muted small">Disc brennen oder USB-Medium erstellen.</p></div><div><label for="target-kind">Zieltyp</label><select id="target-kind"><option value="optical">DVD / Blu-ray</option><option value="usb">USB-Stick</option></select></div></section>
+            <div class="columns">
+              <section class="panel"><div class="panel-title"><span class="panel-icon" aria-hidden="true">▤</span><h2>ISO-Abbild</h2><span class="step">01</span></div>
+                <label for="source">Datei aus dem ISO-Ordner</label><select id="source" aria-describedby="source-note"><option value="">Dateien werden geladen …</option></select>
+                <p id="source-note" class="meta">Der freigegebene ISO-Ordner wird eingelesen.</p>
+                <div class="file-info"><span class="file-symbol" aria-hidden="true">ISO</span><div><strong id="source-name">Keine ISO ausgewählt</strong><p id="source-size" class="muted small">—</p></div></div>
+                <p class="small muted" id="boot-info">Startinformationen werden beim Prüfen ermittelt.</p>
+                <p class="small error" id="source-warnings" hidden></p>
+                <button type="button" id="inspect" class="wide">ISO analysieren &amp; SHA-256 berechnen</button>
+                <p id="inspect-status" class="small muted" role="status">Vor dem Schreiben wird die Quelldatei geprüft.</p>
+              </section>
+              <section class="panel"><div class="panel-title"><span class="panel-icon" aria-hidden="true">◉</span><h2 id="device-title">Laufwerk &amp; Rohling</h2><span class="step">02</span></div>
+                <label for="device" id="device-label">Freigegebenes Laufwerk</label><select id="device"><option value="">Laufwerke werden geladen …</option></select>
+                <p id="device-note" class="meta">Es werden ausschließlich freigegebene Geräte angezeigt.</p>
+                <dl class="facts"><div><dt>Medium</dt><dd id="device-media">—</dd></div><div><dt>Kapazität</dt><dd id="device-size">—</dd></div><div><dt>Seriennummer</dt><dd id="device-serial">—</dd></div></dl>
+                <p id="capacity-note" class="small muted"></p>
+                <div id="usb-settings" hidden><label for="usb-mode">USB-Modus</label><select id="usb-mode"><option value="data">Dateien auf USB · exFAT</option></select><p id="usb-mode-note" class="small muted">Die ISO-Dateien werden auf den Stick kopiert. Kein Startmedium.</p><p class="usb-warning">Der gewählte USB-Stick wird vollständig gelöscht. Du bestätigst das Ziel vor dem Start.</p></div>
+              </section>
+            </div>
+            <section class="panel"><div class="panel-title"><span class="panel-icon" aria-hidden="true">✓</span><h2>ISO-Prüfsumme</h2><span class="step">03</span></div><div class="columns hash-columns"><div><label>SHA-256 der Quelldatei</label><code id="actual-hash" class="hash">Noch nicht berechnet</code></div><div><label for="expected-hash">Hersteller-Prüfsumme · optional</label><input id="expected-hash" type="text" autocomplete="off" spellcheck="false" maxlength="128" placeholder="64 Hex-Zeichen einfügen" aria-describedby="hash-status"><p class="small muted" id="hash-status" role="status">Ohne Hersteller-Prüfsumme wird die Quelle nur für den Schreibauftrag erfasst.</p></div></div></section>
+            <section class="panel"><div class="panel-title"><span class="panel-icon" aria-hidden="true">☷</span><h2 id="options-title">Brennoptionen</h2><span class="step">04</span></div><div class="columns options-columns"><div class="columns" id="optical-options"><div><label for="speed">Geschwindigkeit</label><select id="speed"><option value="auto">Automatisch</option></select></div><div><label for="copies">Anzahl Kopien</label><input id="copies" type="number" min="1" max="20" value="1" inputmode="numeric"></div></div><div class="checks"><label class="check"><input type="checkbox" id="verify" checked><span id="verify-label">Nach dem Brennen überprüfen</span></label><label class="check"><input type="checkbox" id="eject"><span id="eject-label">Nach Abschluss auswerfen</span></label></div></div><p id="options-note" class="small muted">Automatisch verwendet die vom Laufwerk angebotene Geschwindigkeit. Zwischen Kopien wird ein neuer Rohling benötigt.</p></section>
+          </fieldset>
+          <div class="actions"><p id="ready-note" class="small muted" role="status">Verbindung zum Container wird hergestellt …</p><button class="primary" id="review" type="submit" disabled>Auftrag prüfen</button></div>
+        </form>
+        <section class="panel job-panel" id="job-panel" hidden aria-labelledby="job-title"><div class="between"><div><p class="eyebrow">Auftrag im Container</p><h2 id="job-title">Auftrag</h2></div><span class="badge" id="job-status"></span></div><p id="job-detail" class="meta"></p><div class="between"><span id="job-phase">—</span><span id="job-percent" class="percent">—</span></div><progress id="job-progress" max="100" aria-label="Auftragsfortschritt"></progress><p id="job-copy" class="small muted"></p><p id="job-error" class="error" hidden></p><div class="wait-box" id="next-disc-box" hidden><p>Die vorige Disc ist fertig. Bitte einen neuen, leeren Rohling einlegen.</p><button type="button" id="next-disc" class="primary">Nächste Disc prüfen &amp; brennen</button></div><p class="small muted job-persistence">Der Auftrag läuft im Container weiter, wenn du diese Seite schließt.</p><details id="job-report-details"><summary>Auftragsdaten &amp; Prüfbericht</summary><dl id="job-report" class="facts"></dl><div id="job-results" class="small muted"></div></details><details id="job-log-details"><summary>Protokoll anzeigen</summary><pre id="job-log" class="log"></pre></details><div class="job-footer"><a id="job-download" class="button" href="#" download>Protokoll herunterladen</a><span id="job-time" class="small muted"></span></div></section>
+      </section>
+      <section id="history-view" hidden aria-label="Auftragsverlauf"><section class="panel"><div class="panel-title"><span class="panel-icon" aria-hidden="true">↶</span><h2>Auftragsverlauf &amp; Prüfberichte</h2></div><p class="muted small">Gespeicherte Aufträge mit Quelle, Ziel und Ergebnis.</p><div id="history-list" class="history-list"><p class="empty">Noch keine Aufträge vorhanden.</p></div></section></section>
+      <footer class="main-footer">Xelavie Burner <span aria-hidden="true">·</span> Deine Medien. Deine Oberfläche.</footer>
+    </main>
+  </div>
+  <dialog id="review-dialog" aria-labelledby="review-title" aria-describedby="review-note"><form id="confirm-form"><div class="dialog-header"><div><p class="eyebrow">Letzte Prüfung</p><h2 id="review-title">Schreibauftrag bestätigen</h2></div><button type="button" id="close-review" class="icon-button" aria-label="Prüfung schließen">×</button></div><p id="review-note" class="muted"></p><dl id="review-facts" class="facts review-facts"></dl><p id="review-summary" class="small"></p><p id="erase-warning" class="usb-warning" hidden>Alle vorhandenen Daten auf diesem USB-Stick werden gelöscht.</p><label for="confirmation">Zum Starten folgenden Text eingeben:</label><code id="confirmation-phrase" class="hash"></code><input id="confirmation" type="text" autocomplete="off" spellcheck="false" aria-describedby="confirm-status"><p id="confirm-status" class="small muted" role="status"></p><div class="dialog-actions"><button type="button" id="cancel-review">Zurück</button><button type="submit" id="confirm-start" class="primary" disabled>Jetzt schreiben</button></div></form></dialog>
+</body>
+</html>

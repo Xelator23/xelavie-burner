@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+data/
+isos/
+work/
+*.iso
+*.log
+*.zip
+CONTRACT.md
