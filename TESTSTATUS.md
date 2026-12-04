@@ -4,7 +4,7 @@ Stand: 04.12.2026. Maßgeblich für den veröffentlichten Quellstand sind die [G
 
 ## Lokal geprüft
 
-- 55 Python-Testfälle: 54 erfolgreich; der zusätzliche Linux-Werkzeugtest wird unter Windows ausgelassen und im Docker-Test ausgeführt.
+- 56 Python-Testfälle: 55 erfolgreich; der zusätzliche Linux-Werkzeugtest wird unter Windows ausgelassen und im Docker-Test ausgeführt.
 - Schutzprüfungen für Quelle, SHA-256, abgelaufene/einmalige Bestätigungen, Geräteidentität, belegte und zugeordnete Unraid-Datenträger, USB-Seriennummern, fehlende Partitionen und Wiederanlauf.
 - Befehlsablauf für optisches Schreiben und USB-Vorbereitung/Formatierung/Kopie/Prüfung mit simulierten Werkzeugen. Kein echter Zieldatenträger wird dabei beschrieben.
 - Ausnahmepfade: fehlerhafte Extraktion vor Partitionierung, Schreibwerkzeug bleibt bei Protokollfehlern gesperrt, kein rekursives Löschen eines noch gemounteten Zielpfads.

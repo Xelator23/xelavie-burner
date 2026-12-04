@@ -63,6 +63,12 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
         self.assertTrue(rows[-1]["directory"])
 
+    def test_native_7zip_iso_directory_has_no_size(self):
+        listing = "Path = EFI\nFolder = +\nSize = \nPacked Size = \nModified = 2026-12-04 00:00:00\nMode = drwxr-xr-x\nSymbolic Link = \n\nPath = EFI/boot.efi\nFolder = -\nSize = 4\nPacked Size = 4\nMode = -rw-r--r--\nSymbolic Link = \n"
+        rows = parse_archive_listing(listing)
+        self.assertEqual(rows[0], {"path": "EFI", "size": 0, "directory": True})
+        self.assertEqual(rows[1]["size"], 4)
+
     def test_archive_path_traversal_and_windows_aliases_rejected(self):
         for value in ["../../etc/passwd", "/etc/passwd", "C:/Windows", "folder/../x", "a\\..\\x",
                       "NUL", "folder/CON.txt", "foo.", "foo ", "x:y", "a\nPath = /etc/x"]:

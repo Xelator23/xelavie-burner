@@ -106,7 +106,10 @@ def parse_archive_listing(text):
             raise ValueError("Verknüpfungen in ISO-Inhalten werden für USB nicht unterstützt.")
         directory = fields.get("Folder") == "+" or attrs.startswith("D")
         try:
-            size = int(fields.get("Size", "0"))
+            # 7-Zip's ISO handler leaves kpidSize unset for directories and
+            # technical listing prints "Size = ". This is not a corrupt file.
+            raw_size = fields.get("Size", "")
+            size = 0 if directory and not raw_size else int(raw_size)
         except ValueError as exc:
             raise ValueError("Ungültige Dateigröße in der ISO.") from exc
         if size < 0:
